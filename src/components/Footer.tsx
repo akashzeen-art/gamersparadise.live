@@ -4,9 +4,13 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer__inner">
-        <p className="footer__brand">
-          Gameopedia<span>AI</span>
-        </p>
+        <img
+          className="footer__logo"
+          src="/logo.png"
+          alt="AI Gameopedia"
+          width={200}
+          height={50}
+        />
         <p className="footer__copy">
           Dark-cosmos arcade · AI mood picks · Instant HTML play
         </p>

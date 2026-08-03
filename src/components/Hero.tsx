@@ -8,7 +8,7 @@ export default function Hero({ total }: HeroProps) {
   return (
     <section className="hero">
       <div className="hero__glow" />
-      <p className="hero__brand">Gameopedia AI</p>
+      <p className="hero__brand">AI Gameopedia</p>
       <h1 className="hero__title">Play smarter in the dark cosmos</h1>
       <p className="hero__sub">
         {total} HTML games, AI picks tuned to your mood, instant play — no downloads.

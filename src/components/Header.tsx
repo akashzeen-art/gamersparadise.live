@@ -10,11 +10,14 @@ export default function Header({ onSearch, search }: HeaderProps) {
   return (
     <header className="header">
       <div className="header__inner">
-        <Link to="/" className="header__brand">
-          <span className="header__orb" />
-          <span className="header__name">
-            Gameopedia<span>AI</span>
-          </span>
+        <Link to="/" className="header__brand" aria-label="AI Gameopedia home">
+          <img
+            className="header__logo"
+            src="/logo.png"
+            alt="AI Gameopedia"
+            width={220}
+            height={56}
+          />
         </Link>
 
         <nav className="header__nav" aria-label="Primary">

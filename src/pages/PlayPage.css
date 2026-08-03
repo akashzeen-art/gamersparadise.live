@@ -22,6 +22,24 @@
   margin-bottom: 14px;
 }
 
+.play__brand {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.play__brand img {
+  height: 40px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+.play__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .play__back,
 .play__open {
   height: 40px;
@@ -102,6 +120,10 @@
 
   .play__bar {
     grid-template-columns: 1fr;
+  }
+
+  .play__actions {
+    flex-wrap: wrap;
   }
 }
 

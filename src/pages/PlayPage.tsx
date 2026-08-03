@@ -27,16 +27,21 @@ export default function PlayPage() {
   return (
     <div className="play">
       <header className="play__bar">
-        <Link to="/" className="play__back">
-          ← Library
+        <Link to="/" className="play__brand" aria-label="AI Gameopedia home">
+          <img src="/logo.png" alt="AI Gameopedia" width={180} height={46} />
         </Link>
         <div className="play__meta">
           <h1>{game.name}</h1>
           <p>{game.categories.join(' · ')}</p>
         </div>
-        <a className="play__open" href={game.liveUrl} target="_blank" rel="noreferrer">
-          Open fullscreen
-        </a>
+        <div className="play__actions">
+          <Link to="/" className="play__back">
+            ← Library
+          </Link>
+          <a className="play__open" href={game.liveUrl} target="_blank" rel="noreferrer">
+            Open fullscreen
+          </a>
+        </div>
       </header>
 
       <div className="play__stage">
