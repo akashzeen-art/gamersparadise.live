@@ -1,0 +1,23 @@
+.cosmic {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #0c1220 0%, #030308 55%, #010104 100%);
+}
+
+.cosmic__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cosmic__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 3, 8, 0.15) 0%, rgba(3, 3, 8, 0.55) 70%, rgba(3, 3, 8, 0.92) 100%),
+    radial-gradient(circle at 50% 120%, rgba(61, 224, 255, 0.06), transparent 45%);
+}
