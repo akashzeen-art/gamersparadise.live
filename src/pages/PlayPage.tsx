@@ -56,8 +56,8 @@ export default function PlayPage() {
       <section className="play__similar">
         <h2>AI also recommends</h2>
         <div className="play__grid">
-          {similar.map((g) => (
-            <GameCard key={g.slug} game={g} />
+          {similar.map((rec) => (
+            <GameCard key={rec.game.slug} game={rec.game} />
           ))}
         </div>
       </section>

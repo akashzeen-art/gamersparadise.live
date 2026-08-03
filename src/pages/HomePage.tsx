@@ -11,6 +11,8 @@ import './HomePage.css'
 export default function HomePage() {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState<Category>('All')
+  const [aiPrompt, setAiPrompt] = useState('')
+  const [promptNonce, setPromptNonce] = useState(0)
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
@@ -30,12 +32,21 @@ export default function HomePage() {
     markPlayed(game.slug)
   }
 
+  const onAskAI = (prompt: string) => {
+    setAiPrompt(prompt)
+    setPromptNonce((n) => n + 1)
+  }
+
   return (
     <div className="home">
       <Header search={search} onSearch={setSearch} />
       <main>
-        <Hero total={GAMES.length} />
-        <AIRecommender onPlay={onPlay} />
+        <Hero total={GAMES.length} onAskAI={onAskAI} />
+        <AIRecommender
+          onPlay={onPlay}
+          externalPrompt={aiPrompt}
+          promptNonce={promptNonce}
+        />
         <GameLibrary
           games={filtered}
           category={category}
