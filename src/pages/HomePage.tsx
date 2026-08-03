@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import AIRecommender from '../components/AIRecommender'
 import Footer from '../components/Footer'
 import GameLibrary from '../components/GameLibrary'
@@ -9,10 +10,21 @@ import { markPlayed } from '../lib/recommend'
 import './HomePage.css'
 
 export default function HomePage() {
-  const [search, setSearch] = useState('')
+  const [params] = useSearchParams()
+  const [search, setSearch] = useState(() => params.get('q') || '')
   const [category, setCategory] = useState<Category>('All')
   const [aiPrompt, setAiPrompt] = useState('')
   const [promptNonce, setPromptNonce] = useState(0)
+
+  useEffect(() => {
+    const q = params.get('q')
+    if (q) {
+      setSearch(q)
+      requestAnimationFrame(() => {
+        document.getElementById('library')?.scrollIntoView({ behavior: 'smooth' })
+      })
+    }
+  }, [params])
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()

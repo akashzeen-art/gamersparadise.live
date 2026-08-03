@@ -3,6 +3,7 @@ import CosmicBackground from './components/CosmicBackground'
 import Preloader from './components/Preloader'
 import HomePage from './pages/HomePage'
 import PlayPage from './pages/PlayPage'
+import ProfilePage from './pages/ProfilePage'
 import './App.css'
 
 export default function App() {
@@ -12,6 +13,7 @@ export default function App() {
       <CosmicBackground />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/profile" element={<ProfilePage />} />
         <Route path="/play/:slug" element={<PlayPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

@@ -34,22 +34,18 @@ export default function PlayPage() {
           <h1>{game.name}</h1>
           <p>{game.categories.join(' · ')}</p>
         </div>
-        <div className="play__actions">
-          <Link to="/" className="play__back">
-            ← Library
-          </Link>
-          <a className="play__open" href={game.liveUrl} target="_blank" rel="noreferrer">
-            Open fullscreen
-          </a>
-        </div>
+        <Link to="/" className="play__back">
+          ← Library
+        </Link>
       </header>
 
       <div className="play__stage">
         <iframe
           title={game.name}
           src={game.liveUrl}
-          allow="fullscreen; autoplay; gamepad"
-          allowFullScreen
+          loading="eager"
+          referrerPolicy="no-referrer-when-downgrade"
+          allow="autoplay; gamepad; clipboard-write"
         />
       </div>
 

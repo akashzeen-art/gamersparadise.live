@@ -1,15 +1,18 @@
 import { useEffect, useId, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import './Header.css'
 
 type HeaderProps = {
   onSearch: (value: string) => void
   search: string
+  /** Use /#anchors for home sections when on other pages */
+  homeAnchors?: boolean
 }
 
-export default function Header({ onSearch, search }: HeaderProps) {
+export default function Header({ onSearch, search, homeAnchors = false }: HeaderProps) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
+  const navigate = useNavigate()
 
   useEffect(() => {
     if (!open) return
@@ -28,6 +31,16 @@ export default function Header({ onSearch, search }: HeaderProps) {
   }, [open])
 
   const close = () => setOpen(false)
+
+  const aiPicksTo = homeAnchors ? '/#ai-picks' : '#ai-picks'
+  const libraryTo = homeAnchors ? '/#library' : '#library'
+
+  const handleSearch = (value: string) => {
+    onSearch(value)
+    if (homeAnchors && value.trim()) {
+      navigate(`/?q=${encodeURIComponent(value.trim())}`)
+    }
+  }
 
   return (
     <header className={`header ${open ? 'is-open' : ''}`}>
@@ -48,11 +61,18 @@ export default function Header({ onSearch, search }: HeaderProps) {
         </Link>
 
         <nav className="header__nav header__nav--desktop" aria-label="Primary">
-          <NavLink to="/" end>
+          <NavLink to="/" end onClick={close}>
             Home
           </NavLink>
-          <a href="#ai-picks">AI Picks</a>
-          <a href="#library">Library</a>
+          <Link to={aiPicksTo} onClick={close}>
+            AI Picks
+          </Link>
+          <NavLink to="/profile" onClick={close}>
+            Profile
+          </NavLink>
+          <Link to={libraryTo} onClick={close}>
+            Library
+          </Link>
         </nav>
 
         <label className="header__search header__search--desktop">
@@ -61,7 +81,7 @@ export default function Header({ onSearch, search }: HeaderProps) {
             type="search"
             placeholder="Search 170 games..."
             value={search}
-            onChange={(e) => onSearch(e.target.value)}
+            onChange={(e) => handleSearch(e.target.value)}
           />
         </label>
 
@@ -99,7 +119,7 @@ export default function Header({ onSearch, search }: HeaderProps) {
             type="search"
             placeholder="Search 170 games..."
             value={search}
-            onChange={(e) => onSearch(e.target.value)}
+            onChange={(e) => handleSearch(e.target.value)}
           />
         </label>
 
@@ -107,12 +127,15 @@ export default function Header({ onSearch, search }: HeaderProps) {
           <NavLink to="/" end onClick={close}>
             Home
           </NavLink>
-          <a href="#ai-picks" onClick={close}>
+          <Link to={aiPicksTo} onClick={close}>
             AI Picks
-          </a>
-          <a href="#library" onClick={close}>
+          </Link>
+          <NavLink to="/profile" onClick={close}>
+            Profile
+          </NavLink>
+          <Link to={libraryTo} onClick={close}>
             Library
-          </a>
+          </Link>
         </nav>
 
         <p className="header__panel-note">AI Gameopedia · Instant play</p>
