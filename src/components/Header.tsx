@@ -79,7 +79,7 @@ export default function Header({ onSearch, search, homeAnchors = false }: Header
           <span className="sr-only">Search games</span>
           <input
             type="search"
-            placeholder="Search 170 games..."
+            placeholder="Search games..."
             value={search}
             onChange={(e) => handleSearch(e.target.value)}
           />
@@ -117,7 +117,7 @@ export default function Header({ onSearch, search, homeAnchors = false }: Header
           <span className="sr-only">Search games</span>
           <input
             type="search"
-            placeholder="Search 170 games..."
+            placeholder="Search games..."
             value={search}
             onChange={(e) => handleSearch(e.target.value)}
           />

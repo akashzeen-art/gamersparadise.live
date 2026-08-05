@@ -6,6 +6,7 @@ import GameLibrary from '../components/GameLibrary'
 import Header from '../components/Header'
 import Hero from '../components/Hero'
 import { CATEGORIES, GAMES, type Category, type Game } from '../data/games'
+import { shuffleGames } from '../lib/shuffle'
 import { markPlayed } from '../lib/recommend'
 import './HomePage.css'
 
@@ -15,6 +16,7 @@ export default function HomePage() {
   const [category, setCategory] = useState<Category>('All')
   const [aiPrompt, setAiPrompt] = useState('')
   const [promptNonce, setPromptNonce] = useState(0)
+  const [shuffled] = useState(() => shuffleGames(GAMES))
 
   useEffect(() => {
     const q = params.get('q')
@@ -28,7 +30,7 @@ export default function HomePage() {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
-    return GAMES.filter((g) => {
+    return shuffled.filter((g) => {
       const catOk = category === 'All' || g.categories.includes(category)
       if (!catOk) return false
       if (!q) return true
@@ -38,7 +40,7 @@ export default function HomePage() {
         g.categories.some((c) => c.toLowerCase().includes(q))
       )
     })
-  }, [search, category])
+  }, [search, category, shuffled])
 
   const onPlay = (game: Game) => {
     markPlayed(game.slug)
@@ -53,7 +55,7 @@ export default function HomePage() {
     <div className="home">
       <Header search={search} onSearch={setSearch} />
       <main>
-        <Hero total={GAMES.length} onAskAI={onAskAI} />
+        <Hero />
         <AIRecommender
           onPlay={onPlay}
           externalPrompt={aiPrompt}
@@ -68,7 +70,7 @@ export default function HomePage() {
           onPlay={onPlay}
         />
       </main>
-      <Footer />
+      <Footer onAskAI={onAskAI} />
     </div>
   )
 }

@@ -1,6 +1,6 @@
 # Gameopedia AI
 
-Dark cosmic arcade with AI mood recommendations and 170 HTML games.
+Dark cosmic arcade with AI mood recommendations and instant HTML games.
 
 ## Run
 

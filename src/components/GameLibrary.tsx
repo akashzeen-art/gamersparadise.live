@@ -22,7 +22,7 @@ export default function GameLibrary({
           <p className="library__eyebrow">Game Library</p>
           <h2 className="library__title">Explore the cosmos</h2>
         </div>
-        <p className="library__count">{games.length} games</p>
+        <p className="library__count">Shuffled for discovery</p>
       </div>
 
       <div className="library__cats" role="tablist" aria-label="Categories">
