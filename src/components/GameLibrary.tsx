@@ -19,10 +19,16 @@ export default function GameLibrary({
     <section className="library" id="library">
       <div className="library__head">
         <div>
-          <p className="library__eyebrow">Game Library</p>
-          <h2 className="library__title">Explore the cosmos</h2>
+          <div className="eyebrow">GAME LIBRARY</div>
+          <h2 className="library__title">
+            Instant play across
+            <br />
+            <em>genres</em> and <em>moods</em>.
+          </h2>
         </div>
-        <p className="library__count">Shuffled for discovery</p>
+        <p className="library__count">
+          Explore the shuffled catalog — every title loads in-page with AI taste signals baked in.
+        </p>
       </div>
 
       <div className="library__cats" role="tablist" aria-label="Categories">

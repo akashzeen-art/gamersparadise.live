@@ -5,6 +5,7 @@ import Footer from '../components/Footer'
 import GameLibrary from '../components/GameLibrary'
 import Header from '../components/Header'
 import Hero from '../components/Hero'
+import StatsStrip from '../components/StatsStrip'
 import { CATEGORIES, GAMES, type Category, type Game } from '../data/games'
 import { shuffleGames } from '../lib/shuffle'
 import { markPlayed } from '../lib/recommend'
@@ -69,6 +70,7 @@ export default function HomePage() {
           }}
           onPlay={onPlay}
         />
+        <StatsStrip />
       </main>
       <Footer onAskAI={onAskAI} />
     </div>

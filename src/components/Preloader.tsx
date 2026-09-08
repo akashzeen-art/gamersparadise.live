@@ -5,8 +5,8 @@ import './Preloader.css'
 const STORAGE_KEY = 'gameopedia-visited'
 
 const STAGES = [
-  'Initializing neural play engine…',
-  'Scanning cosmic game library…',
+  'Initializing play engine…',
+  'Scanning game library…',
   'Mapping your taste signals…',
   'Ranking personalized picks…',
   'Ready to play',
@@ -108,6 +108,7 @@ export default function Preloader({ durationMs = 5000 }: PreloaderProps) {
       <div className="preloader__ring" aria-hidden="true" />
 
       <div className="preloader__card">
+        <div className="preloader__mark" aria-hidden="true" />
         <img
           className="preloader__logo"
           src="/logo.png"
@@ -116,7 +117,7 @@ export default function Preloader({ durationMs = 5000 }: PreloaderProps) {
           height={78}
         />
 
-        <p className="preloader__kicker">First launch sequence</p>
+        <p className="preloader__kicker">First launch</p>
         <p className="preloader__stage">{STAGES[stage]}</p>
 
         <div

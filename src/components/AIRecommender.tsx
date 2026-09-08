@@ -94,8 +94,12 @@ export default function AIRecommender({
   return (
     <section className="ai" id="ai-picks">
       <div className="ai__head">
-        <p className="ai__eyebrow">AI Recommendations</p>
-        <h2 className="ai__title">Personal picks, not random lists</h2>
+        <div className="eyebrow">AI RECOMMENDATIONS</div>
+        <h2 className="ai__title">
+          Personal picks, not
+          <br />
+          <em>random lists</em>.
+        </h2>
         <p className="ai__sub">
           Choose a mood or describe what you want. The engine ranks titles by genre fit, keywords,
           and your recent plays.

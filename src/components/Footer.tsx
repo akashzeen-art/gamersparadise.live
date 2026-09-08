@@ -30,20 +30,10 @@ export default function Footer({ onAskAI = () => {} }: FooterProps) {
   return (
     <footer className="footer">
       <div className="footer__inner">
-        <p className="footer__kicker">
-          <span className="footer__pulse" />
-          Intelligent game curation
+        <div className="eyebrow">INTELLIGENT CURATION</div>
+        <p className="footer__brand">
+          AI <em>Gameopedia</em>
         </p>
-
-        <p className="footer__brand">AI Gameopedia</p>
-
-        <img
-          className="footer__feature"
-          src="/speed-ludo.png"
-          alt="Speed Ludo"
-          width={280}
-          height={280}
-        />
 
         <form className="footer__ask" onSubmit={submit}>
           <label className="footer__ask-label-text" htmlFor="footer-ai-prompt">
@@ -90,7 +80,7 @@ export default function Footer({ onAskAI = () => {} }: FooterProps) {
           </a>
         </div>
 
-        <p className="footer__copy">© AI Gameopedia · Dark-cosmos arcade · Instant HTML play</p>
+        <p className="footer__copy">© AI Gameopedia · Instant HTML play · Taste-ranked picks</p>
       </div>
     </footer>
   )

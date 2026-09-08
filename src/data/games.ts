@@ -1664,7 +1664,7 @@ export const GAMES: Game[] = [
     "name": "Scooby-Doo and Guess Who - Ghost Creator",
     "slug": "scooby-doo-and-guess-who-ghost-creator",
     "liveUrl": "https://htmlgames.play365game.com/Scooby-Doo%20and%20Guess%20Who%20-%20Ghost%20Creator/",
-    "thumbnail": "/thumbnails/124.png",
+    "thumbnail": "/thumbnails/124.jpeg",
     "categories": [
       "Cartoon"
     ],
@@ -1677,7 +1677,7 @@ export const GAMES: Game[] = [
     "name": "Scooby-Doo and Guess Who - Midnight Munchies",
     "slug": "scooby-doo-and-guess-who-midnight-munchies",
     "liveUrl": "https://htmlgames.play365game.com/Scooby-Doo%20and%20Guess%20Who%20-%20Midnight%20Munchies/",
-    "thumbnail": "/thumbnails/125.png",
+    "thumbnail": "/thumbnails/125.jpeg",
     "categories": [
       "Cartoon"
     ],
@@ -1716,7 +1716,7 @@ export const GAMES: Game[] = [
     "name": "Spider-Man - Mysterio Rush Game",
     "slug": "spider-man-mysterio-rush-game",
     "liveUrl": "https://htmlgames.play365game.com/Spider-Man%20-%20Mysterio%20Rush%20Game/",
-    "thumbnail": "/thumbnails/128.png",
+    "thumbnail": "/thumbnails/128.jpeg",
     "categories": [
       "Action",
       "Runner"
@@ -1783,7 +1783,7 @@ export const GAMES: Game[] = [
     "name": "Star Wars Arcade",
     "slug": "star-wars-arcade",
     "liveUrl": "https://htmlgames.play365game.com/Star%20Wars%20Arcade/",
-    "thumbnail": "/thumbnails/133.png",
+    "thumbnail": "/thumbnails/133.jpeg",
     "categories": [
       "Action",
       "Space"
@@ -1798,7 +1798,7 @@ export const GAMES: Game[] = [
     "name": "Star Wars Rebels - Chopper Chase",
     "slug": "star-wars-rebels-chopper-chase",
     "liveUrl": "https://htmlgames.play365game.com/Star%20Wars%20Rebels%20-%20Chopper%20Chase/",
-    "thumbnail": "/thumbnails/134.png",
+    "thumbnail": "/thumbnails/134.jpeg",
     "categories": [
       "Action",
       "Space"
@@ -1813,7 +1813,7 @@ export const GAMES: Game[] = [
     "name": "Star Wars Rebels - Special Ops",
     "slug": "star-wars-rebels-special-ops",
     "liveUrl": "https://htmlgames.play365game.com/Star%20Wars%20Rebels%20-%20Special%20Ops/",
-    "thumbnail": "/thumbnails/135.png",
+    "thumbnail": "/thumbnails/135.jpeg",
     "categories": [
       "Action",
       "Space"
@@ -1828,7 +1828,7 @@ export const GAMES: Game[] = [
     "name": "Star Wars Rebels - Team Tactics",
     "slug": "star-wars-rebels-team-tactics",
     "liveUrl": "https://htmlgames.play365game.com/Star%20Wars%20Rebels%20-%20Team%20Tactics/",
-    "thumbnail": "/thumbnails/136.png",
+    "thumbnail": "/thumbnails/136.jpeg",
     "categories": [
       "Action",
       "Space"
@@ -1843,7 +1843,7 @@ export const GAMES: Game[] = [
     "name": "Star Wars Rogue One - Boots On The Ground",
     "slug": "star-wars-rogue-one-boots-on-the-ground",
     "liveUrl": "https://htmlgames.play365game.com/Star%20Wars%20Rogue%20One%20-%20Boots%20On%20The%20Ground/",
-    "thumbnail": "/thumbnails/137.png",
+    "thumbnail": "/thumbnails/137.jpeg",
     "categories": [
       "Action",
       "Space"

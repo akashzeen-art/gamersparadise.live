@@ -1,5 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import CosmicBackground from './components/CosmicBackground'
+import Grain from './components/Grain'
 import Preloader from './components/Preloader'
 import ScrollToTop from './components/ScrollToTop'
 import HomePage from './pages/HomePage'
@@ -12,7 +12,7 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <Preloader durationMs={5000} />
-      <CosmicBackground />
+      <Grain />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/profile" element={<ProfilePage />} />

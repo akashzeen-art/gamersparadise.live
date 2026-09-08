@@ -1,21 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Sora:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&display=swap');
 
 :root {
-  --bg: #030308;
-  --bg-elevated: #0a0a12;
-  --text: #f2f4f8;
-  --muted: #9aa3b5;
-  --line: rgba(255, 255, 255, 0.08);
-  --cyan: #3de0ff;
-  --cyan-dim: rgba(61, 224, 255, 0.18);
-  --amber: #ffb347;
-  --amber-dim: rgba(255, 179, 71, 0.16);
-  --danger: #ff6b7a;
-  --radius: 14px;
-  --nav-h: 76px;
-  --font-display: 'Orbitron', sans-serif;
-  --font-body: 'Sora', sans-serif;
-  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --bg: #f5efe2;
+  --bg-2: #ede6d6;
+  --ink: #141416;
+  --ink-soft: #2b2b30;
+  --mute: #8b847a;
+  --line: #dad2bf;
+  --ghost: #c5bfae;
+  --orange-1: #d9351f;
+  --orange-2: #e85a2b;
+  --orange-3: #f58b4e;
+  --orange-4: #fdc68a;
+  --text: var(--ink);
+  --muted: var(--mute);
+  --cyan: var(--orange-1);
+  --cyan-dim: rgba(217, 53, 31, 0.16);
+  --amber: var(--orange-2);
+  --amber-dim: rgba(232, 90, 43, 0.16);
+  --danger: #d9351f;
+  --radius: 18px;
+  --nav-h: 88px;
+  --font-display: 'DM Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --shadow: 0 24px 50px -16px rgba(180, 50, 20, 0.28);
 }
 
 *,
@@ -28,18 +36,34 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--font-body);
-  color: var(--text);
   background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: radial-gradient(
+    120% 70% at 50% 0%,
+    #f8f3e7 0%,
+    #f2ead6 60%,
+    #e9dec3 100%
+  );
+}
+
+body.preloader-lock {
+  overflow: hidden;
 }
 
 #root {
   min-height: 100vh;
   position: relative;
+  z-index: 1;
 }
 
 a {
@@ -58,8 +82,8 @@ img {
 }
 
 ::selection {
-  background: var(--cyan-dim);
-  color: var(--text);
+  background: rgba(232, 90, 43, 0.22);
+  color: var(--ink);
 }
 
 .sr-only {
@@ -71,4 +95,25 @@ img {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   border: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--mute);
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange-1);
+  box-shadow: 0 0 0 3px rgba(217, 53, 31, 0.2);
 }

@@ -17,11 +17,14 @@ export default function GameCard({ game, rank, onPlay }: GameCardProps) {
           src={game.thumbnail}
           alt={game.name}
           loading="lazy"
+          decoding="async"
+          width={400}
+          height={400}
           onError={(e) => {
             e.currentTarget.src =
               'data:image/svg+xml,' +
               encodeURIComponent(
-                `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect fill="#12121a" width="100%" height="100%"/><text x="50%" y="50%" fill="#6d7688" font-family="sans-serif" font-size="16" text-anchor="middle" dominant-baseline="middle">No preview</text></svg>`,
+                `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect fill="#e9dec3" width="100%" height="100%"/><text x="50%" y="50%" fill="#8b847a" font-family="sans-serif" font-size="16" text-anchor="middle" dominant-baseline="middle">No preview</text></svg>`,
               )
           }}
         />

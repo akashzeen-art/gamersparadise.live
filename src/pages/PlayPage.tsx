@@ -28,7 +28,8 @@ export default function PlayPage() {
     <div className="play">
       <header className="play__bar">
         <Link to="/" className="play__brand" aria-label="AI Gameopedia home">
-          <img src="/logo.png" alt="AI Gameopedia" width={180} height={46} />
+          <span className="play__brand-dot" aria-hidden="true" />
+          AI GAMEOPEDIA
         </Link>
         <div className="play__meta">
           <h1>{game.name}</h1>

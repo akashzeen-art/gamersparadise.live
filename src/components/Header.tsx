@@ -5,7 +5,6 @@ import './Header.css'
 type HeaderProps = {
   onSearch: (value: string) => void
   search: string
-  /** Use /#anchors for home sections when on other pages */
   homeAnchors?: boolean
 }
 
@@ -43,102 +42,119 @@ export default function Header({ onSearch, search, homeAnchors = false }: Header
   }
 
   return (
-    <header className={`header ${open ? 'is-open' : ''}`}>
-      <div className="header__inner">
-        <Link
-          to="/"
-          className="header__brand"
-          aria-label="AI Gameopedia home"
-          onClick={close}
-        >
-          <img
-            className="header__logo"
-            src="/logo.png"
-            alt="AI Gameopedia"
-            width={220}
-            height={56}
-          />
+    <header className={`nav ${open ? 'is-open' : ''}`} id="nav">
+      <div className="nav__inner">
+        <Link to="/" className="logo" aria-label="AI Gameopedia home" onClick={close}>
+          <span className="logo-dot" aria-hidden="true" />
+          <span className="logo__text">AI GAMEOPEDIA</span>
         </Link>
 
-        <nav className="header__nav header__nav--desktop" aria-label="Primary">
-          <NavLink to="/" end onClick={close}>
-            Home
-          </NavLink>
-          <Link to={aiPicksTo} onClick={close}>
-            AI Picks
-          </Link>
-          <NavLink to="/profile" onClick={close}>
-            Profile
-          </NavLink>
-          <Link to={libraryTo} onClick={close}>
-            Library
-          </Link>
-        </nav>
+        <ul className="nav-links nav-links--desktop">
+          <li>
+            <NavLink to="/" end onClick={close}>
+              Home
+            </NavLink>
+          </li>
+          <li>
+            <Link to={aiPicksTo} onClick={close}>
+              AI Picks
+            </Link>
+          </li>
+          <li>
+            <Link to={libraryTo} onClick={close}>
+              Library
+            </Link>
+          </li>
+          <li>
+            <NavLink to="/profile" onClick={close}>
+              Profile
+            </NavLink>
+          </li>
+        </ul>
 
-        <label className="header__search header__search--desktop">
-          <span className="sr-only">Search games</span>
-          <input
-            type="search"
-            placeholder="Search games..."
-            value={search}
-            onChange={(e) => handleSearch(e.target.value)}
-          />
-        </label>
+        <div className="nav__right">
+          <label className="nav-search nav-search--desktop">
+            <span className="sr-only">Search games</span>
+            <input
+              type="search"
+              placeholder="Search games…"
+              value={search}
+              onChange={(e) => handleSearch(e.target.value)}
+            />
+          </label>
 
-        <button
-          type="button"
-          className={`header__burger ${open ? 'is-active' : ''}`}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+          <Link to={aiPicksTo} className="nav-cta" onClick={close}>
+            Ask AI
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </Link>
+
+          <button
+            type="button"
+            className={`nav-burger ${open ? 'is-active' : ''}`}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
 
       <div
-        className={`header__backdrop ${open ? 'is-visible' : ''}`}
+        className={`nav__backdrop ${open ? 'is-visible' : ''}`}
         onClick={close}
         aria-hidden="true"
       />
 
       <div
         id={panelId}
-        className={`header__panel ${open ? 'is-open' : ''}`}
+        className={`nav__panel ${open ? 'is-open' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation"
         aria-hidden={!open}
       >
-        <label className="header__search header__search--mobile">
+        <label className="nav-search nav-search--mobile">
           <span className="sr-only">Search games</span>
           <input
             type="search"
-            placeholder="Search games..."
+            placeholder="Search games…"
             value={search}
             onChange={(e) => handleSearch(e.target.value)}
           />
         </label>
 
-        <nav className="header__nav header__nav--mobile" aria-label="Mobile">
+        <nav className="nav-links nav-links--mobile" aria-label="Mobile">
           <NavLink to="/" end onClick={close}>
             Home
           </NavLink>
           <Link to={aiPicksTo} onClick={close}>
             AI Picks
           </Link>
-          <NavLink to="/profile" onClick={close}>
-            Profile
-          </NavLink>
           <Link to={libraryTo} onClick={close}>
             Library
           </Link>
+          <NavLink to="/profile" onClick={close}>
+            Profile
+          </NavLink>
         </nav>
 
-        <p className="header__panel-note">AI Gameopedia · Instant play</p>
+        <p className="nav__panel-note">AI Gameopedia · Instant play</p>
       </div>
     </header>
   )
