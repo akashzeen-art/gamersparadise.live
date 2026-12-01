@@ -19,7 +19,7 @@ export default function PlayPage() {
     return (
       <div className="play play--missing">
         <h1>Game not found</h1>
-        <Link to="/">Back to Gameopedia AI</Link>
+        <Link to="/">Back to funz24games</Link>
       </div>
     )
   }
@@ -27,9 +27,9 @@ export default function PlayPage() {
   return (
     <div className="play">
       <header className="play__bar">
-        <Link to="/" className="play__brand" aria-label="AI Gameopedia home">
+        <Link to="/" className="play__brand" aria-label="funz24games home">
           <span className="play__brand-dot" aria-hidden="true" />
-          AI GAMEOPEDIA
+          funz<em>24</em>games
         </Link>
         <div className="play__meta">
           <h1>{game.name}</h1>

@@ -43,6 +43,9 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       const cardEls = gsap.utils.toArray<HTMLElement>('.hero-card', root)
 
+      const narrow = window.matchMedia('(max-width: 750px)')
+
+      gsap.set('.hero-kicker', { y: 16, opacity: 0 })
       gsap.set('.hero-headline .word > span', { y: '105%' })
       gsap.set('.big-results .letter', { y: 80, opacity: 0 })
       gsap.set('#subline', { opacity: 0, y: 20 })
@@ -55,6 +58,7 @@ export default function Hero() {
 
       const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
       intro
+        .to('.hero-kicker', { y: 0, opacity: 1, duration: 0.6 }, 0.05)
         .to(
           '.hero-headline .word > span',
           {
@@ -171,15 +175,17 @@ export default function Hero() {
         scrub: 0.8,
         onUpdate: (self) => {
           const p = self.progress
+          const spread = narrow.matches ? 0.22 : 1
           gsap.set('.big-results', { scale: 1 + 0.15 * p, opacity: 1 - 0.4 * p })
           gsap.set('.hero-headline', { y: -60 * p, opacity: 1 - p * 1.5 })
+          gsap.set('.hero-kicker', { y: -24 * p, opacity: 1 - p * 1.6 })
           cardEls.forEach((card, i) => {
             const m = SCROLL_MOVES[i]
             const rest = parseFloat(card.dataset.restRot || '0')
             gsap.set(card, {
-              x: m.x * p,
-              y: m.y * p,
-              rotation: rest + m.rot * p,
+              x: m.x * p * spread,
+              y: m.y * p * spread,
+              rotation: rest + m.rot * p * spread,
             })
           })
           gsap.set('#subline', { opacity: 1 - p * 2 })
@@ -220,6 +226,13 @@ export default function Hero() {
 
   return (
     <section className="hero" ref={rootRef}>
+      <div className="hero__glow" aria-hidden="true" />
+
+      <p className="hero-kicker">
+        <span className="hero-kicker__dot" aria-hidden="true" />
+        funz<em>24</em>games
+      </p>
+
       <h1 className="hero-headline small-team" id="smallTeam">
         <span className="word">
           <span>Play</span>
@@ -256,24 +269,34 @@ export default function Hero() {
       </div>
 
       <div className="subline" id="subline">
-        <a className="arrow-pill" href="#library">
-          Browse library
-          <span className="ar" aria-hidden="true">
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            >
-              <line x1="7" y1="17" x2="17" y2="7" />
-              <polyline points="7 7 17 7 17 17" />
-            </svg>
-          </span>
-        </a>
+        <div className="subline-actions">
+          <a className="arrow-pill" href="#library">
+            Browse library
+            <span className="ar" aria-hidden="true">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              >
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </span>
+          </a>
+          <a className="ghost-pill" href="#ai-picks">
+            Ask AI
+          </a>
+        </div>
         <div className="subline-text">AI-ranked picks. Instant HTML play. Zero filler.</div>
+        <ul className="hero-facts">
+          <li>Instant play</li>
+          <li>AI ranked</li>
+          <li>No download</li>
+        </ul>
       </div>
     </section>
   )

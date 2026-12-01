@@ -40,6 +40,15 @@
 
 .logo__text {
   white-space: nowrap;
+  letter-spacing: -0.04em;
+}
+
+.logo__text em {
+  font-style: normal;
+  background: linear-gradient(180deg, var(--orange-1), var(--orange-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .nav-links {

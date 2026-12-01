@@ -33,6 +33,14 @@
   color: var(--ink);
 }
 
+.play__brand em {
+  font-style: normal;
+  background: linear-gradient(180deg, var(--orange-1), var(--orange-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .play__brand-dot {
   width: 18px;
   height: 18px;

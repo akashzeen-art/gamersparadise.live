@@ -44,9 +44,11 @@ export default function Header({ onSearch, search, homeAnchors = false }: Header
   return (
     <header className={`nav ${open ? 'is-open' : ''}`} id="nav">
       <div className="nav__inner">
-        <Link to="/" className="logo" aria-label="AI Gameopedia home" onClick={close}>
+        <Link to="/" className="logo" aria-label="funz24games home" onClick={close}>
           <span className="logo-dot" aria-hidden="true" />
-          <span className="logo__text">AI GAMEOPEDIA</span>
+          <span className="logo__text">
+            funz<em>24</em>games
+          </span>
         </Link>
 
         <ul className="nav-links nav-links--desktop">
@@ -154,7 +156,7 @@ export default function Header({ onSearch, search, homeAnchors = false }: Header
           </NavLink>
         </nav>
 
-        <p className="nav__panel-note">AI Gameopedia · Instant play</p>
+        <p className="nav__panel-note">funz24games · Instant play</p>
       </div>
     </header>
   )
