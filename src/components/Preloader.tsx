@@ -100,7 +100,7 @@ export default function Preloader({ durationMs = 5000 }: PreloaderProps) {
       role="status"
       aria-live="polite"
       aria-busy={!leaving}
-      aria-label="Loading funz24games"
+      aria-label="Loading GamesParadise"
     >
       <div className="preloader__stars" aria-hidden="true" />
       <div className="preloader__glow preloader__glow--left" aria-hidden="true" />
@@ -112,7 +112,7 @@ export default function Preloader({ durationMs = 5000 }: PreloaderProps) {
         <img
           className="preloader__logo"
           src="/logo.png"
-          alt="funz24games"
+          alt="GamesParadise"
           width={300}
           height={78}
         />

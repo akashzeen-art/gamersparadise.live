@@ -80,7 +80,7 @@ export default function Footer({ onAskAI = () => {} }: FooterProps) {
           </a>
         </div>
 
-        <p className="footer__copy">© funz24games · Instant HTML play · Taste-ranked picks</p>
+        <p className="footer__copy">© GamesParadise · Instant HTML play · Taste-ranked picks</p>
       </div>
     </footer>
   )
