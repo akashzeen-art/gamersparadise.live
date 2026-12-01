@@ -29,7 +29,7 @@ export default function PlayPage() {
       <header className="play__bar">
         <Link to="/" className="play__brand" aria-label="GamesParadise home">
           <span className="play__brand-dot" aria-hidden="true" />
-          funz<em>24</em>games
+          GamesParadise
         </Link>
         <div className="play__meta">
           <h1>{game.name}</h1>

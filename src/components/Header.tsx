@@ -47,7 +47,7 @@ export default function Header({ onSearch, search, homeAnchors = false }: Header
         <Link to="/" className="logo" aria-label="GamesParadise home" onClick={close}>
           <span className="logo-dot" aria-hidden="true" />
           <span className="logo__text">
-            funz<em>24</em>games
+            GamesParadise
           </span>
         </Link>
 

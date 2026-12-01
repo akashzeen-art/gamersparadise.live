@@ -32,7 +32,7 @@ export default function Footer({ onAskAI = () => {} }: FooterProps) {
       <div className="footer__inner">
         <div className="eyebrow">INTELLIGENT CURATION</div>
         <p className="footer__brand">
-          funz<em>24</em>games
+          GamesParadise
         </p>
 
         <form className="footer__ask" onSubmit={submit}>

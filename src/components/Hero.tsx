@@ -230,7 +230,7 @@ export default function Hero() {
 
       <p className="hero-kicker">
         <span className="hero-kicker__dot" aria-hidden="true" />
-        funz<em>24</em>games
+        GamesParadise
       </p>
 
       <h1 className="hero-headline small-team" id="smallTeam">
